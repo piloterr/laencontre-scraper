@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/laencontre/property")
-uri.query = URI.encode_www_form('query' => 'https://www.laencontre.com.pe/inmueble/64ef-ab3e-1a1ad10-56bb4fe8e7c3-755f')
+uri.query = URI.encode_www_form('query' => 'https://www.laencontre.com.pe/inmueble/8481-8fd9-1a1c0e6-ea414d1f5c35-70dd')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

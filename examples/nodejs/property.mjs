@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node property.mjs
 
 const params = new URLSearchParams({
-  "query": "https://www.laencontre.com.pe/inmueble/64ef-ab3e-1a1ad10-56bb4fe8e7c3-755f",
+  "query": "https://www.laencontre.com.pe/inmueble/8481-8fd9-1a1c0e6-ea414d1f5c35-70dd",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/laencontre/property?${params}`, {

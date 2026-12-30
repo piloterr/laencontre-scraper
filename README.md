@@ -1,21 +1,21 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="LaEncontre Scraper API by Piloterr – scrape LaEncontre data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=laencontre-scraper"><img src="images/banner.png" alt="LaEncontre Scraper API by Piloterr – scrape LaEncontre data as JSON" width="100%"></a>
 </p>
 
 # LaEncontre Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=laencontre-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr LaEncontre Scraper API** lets you extract public data from LaEncontre as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **LaEncontre Property API** — Read one LaEncontre apartment from its listing URL, with price, size, and seller.
+- **LaEncontre Property API** — Read one LaEncontre home listing in Peru from its URL: price, address, surface, rooms, maintenance fee, year built and features, as JSON.
 - **LaEncontre Search API** — List LaEncontre apartments for sale in Peru from a city name or a search URL, with price and size.
 
 Use it for listing monitoring, price benchmarks, stock sourcing or market analytics on second-hand and vehicle marketplaces.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [LaEncontre Property API](#laencontre-property-api) | `/v2/laencontre/property` | 200 | Read one LaEncontre apartment from its listing URL, with price, size, and seller. |
+| [LaEncontre Property API](#laencontre-property-api) | `/v2/laencontre/property` | 200 | Read one LaEncontre home listing in Peru from its URL |
 | [LaEncontre Search API](#laencontre-search-api) | `/v2/laencontre/search` | 100 | List LaEncontre apartments for sale in Peru from a city name or a search URL, with price and size. |
 
 ## Table of contents
@@ -33,7 +33,7 @@ Use it for listing monitoring, price benchmarks, stock sourcing or market analyt
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=laencontre-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## LaEncontre Property API
 
-Read one LaEncontre apartment from its listing URL, with price, size, and seller.
+Read one LaEncontre home listing in Peru from its URL: price, address, surface, rooms, maintenance fee, year built and features, as JSON.
 
 `GET | POST https://api.piloterr.com/v2/laencontre/property` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one LaEncontre apartment from its listing URL, with price, size, and seller
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | LaEncontre property URL. |
+| `query` | string | ✅ | URL of one listing on laencontre.com.pe, containing /inmueble/ and the listing identifier. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/laencontre/property",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.laencontre.com.pe/inmueble/64ef-ab3e-1a1ad10-56bb4fe8e7c3-755f",
+        "query": "https://www.laencontre.com.pe/inmueble/8481-8fd9-1a1c0e6-ea414d1f5c35-70dd",
     },
     timeout=120,
 )
@@ -85,10 +85,10 @@ type LaencontreProperty = {
   id?: string;
   url?: string;
   year?: number;
-  image?: string;
+  image?: unknown;
   price?: number;
   title?: string;
-  images?: string[];
+  images?: unknown[];
   bedrooms?: number;
   currency?: string;
   features?: string[];
@@ -96,14 +96,14 @@ type LaencontreProperty = {
   bathrooms?: number;
   surface_m2?: number;
   description?: string;
-  seller_name?: string;
+  seller_name?: unknown;
   price_display?: string;
   maintenance_price?: number;
   maintenance_price_display?: string;
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.laencontre.com.pe/inmueble/64ef-ab3e-1a1ad10-56bb4fe8e7c3-755f",
+  "query": "https://www.laencontre.com.pe/inmueble/8481-8fd9-1a1c0e6-ea414d1f5c35-70dd",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/laencontre/property?${params}`, {
@@ -124,7 +124,7 @@ POST https://api.piloterr.com/v2/laencontre/property
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.laencontre.com.pe/inmueble/64ef-ab3e-1a1ad10-56bb4fe8e7c3-755f"}
+{"query": "https://www.laencontre.com.pe/inmueble/8481-8fd9-1a1c0e6-ea414d1f5c35-70dd"}
 ```
 </details>
 
@@ -134,29 +134,27 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "id": "64ef-ab3e-1a1ad10-56bb4fe8e7c3-755f",
-  "url": "https://www.laencontre.com.pe/inmueble/64ef-ab3e-1a1ad10-56bb4fe8e7c3-755f",
-  "year": 2018,
-  "image": "https://img.resemmedia.com/eyJidWNrZXQiOiJwcmQtbGlmdWxsY29ubmVjdC1iYWNrZW5kLWIyYi1pbWFnZXMiLCJrZXkiOiJwcm9wZXJ0aWVzLzAxYTFhYzhhLTY0NjktNz…",
-  "price": 150000,
-  "title": "Departamento en venta Av. Simón Bolívar 528, Pueblo Libre, Perú",
-  "images": [
-    "https://img.resemmedia.com/eyJidWNrZXQiOiJwcmQtbGlmdWxsY29ubmVjdC1iYWNrZW5kLWIyYi1pbWFnZXMiLCJrZXkiOiJwcm9wZXJ0aWVzLzAxYTFhYzhhLTY0NjktNz…"
-  ],
-  "bedrooms": 2,
+  "id": "8481-8fd9-1a1c0e6-ea414d1f5c35-70dd",
+  "url": "https://www.laencontre.com.pe/inmueble/8481-8fd9-1a1c0e6-ea414d1f5c35-70dd",
+  "year": 2021,
+  "image": null,
+  "price": 130000,
+  "title": "Departamento en venta Av. Brasil 3840, Magdalena Del Mar, Perú",
+  "images": [],
+  "bedrooms": 1,
   "currency": "USD",
   "features": [
-    "Amoblado: Sin amoblar",
+    "Amoblado: Semi-amoblado",
     "Armario empotrado"
   ],
-  "location": "Av. simón bolívar 528, pueblo libre, perú",
-  "bathrooms": 2,
-  "surface_m2": 66.17,
-  "description": "Se vende acogedor y moderno departamento ubicado en el piso 7 de un edificio de 22 pisos con vista interior (tranquilidad y cero ruido de…",
-  "seller_name": "example",
-  "price_display": "$ 150,000",
-  "maintenance_price": 62.9,
-  "maintenance_price_display": "$ 62.9"
+  "location": "Av. brasil 3840, magdalena del mar, perú",
+  "bathrooms": 1,
+  "surface_m2": 72,
+  "description": "bello dpto ultimo piso super iluminado con vista panoramica\nsala comedor,cocina equipada,ensimera ,horno,campana ,baño completo,closets m…",
+  "seller_name": null,
+  "price_display": "$ 130,000",
+  "maintenance_price": 71.55,
+  "maintenance_price_display": "$ 71.55"
 }
 ```
 
@@ -164,24 +162,24 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `year` | integer |  |
-| `image` | string |  |
-| `price` | integer |  |
-| `title` | string |  |
-| `images` | string[] |  |
-| `bedrooms` | integer |  |
-| `currency` | string |  |
-| `features` | string[] |  |
-| `location` | string |  |
-| `bathrooms` | integer |  |
-| `surface_m2` | number |  |
-| `description` | string |  |
-| `seller_name` | string |  |
-| `price_display` | string |  |
-| `maintenance_price` | number |  |
-| `maintenance_price_display` | string |  |
+| `id` | string | Listing identifier taken from the URL. |
+| `url` | string | URL of the listing. |
+| `year` | integer | Year of construction, or null. |
+| `image` | null | Main photo URL, or null. |
+| `price` | integer | Asking price as a number. |
+| `title` | string | Headline of the listing. |
+| `images` | any[] | Photo URLs; can be empty. |
+| `bedrooms` | integer | Number of bedrooms. |
+| `currency` | string | USD or PEN. |
+| `features` | string[] | Amenities and characteristics listed on the page, in Spanish. |
+| `location` | string | Address or district shown on the page. |
+| `bathrooms` | integer | Number of bathrooms. |
+| `surface_m2` | integer | Surface in square metres. |
+| `description` | string | Text written by the advertiser. |
+| `seller_name` | null | Name of the advertiser, or null. |
+| `price_display` | string | Price as written on the page. |
+| `maintenance_price` | number | Monthly maintenance fee as a number, or null. |
+| `maintenance_price_display` | string | Maintenance fee as written, or null. |
 
 ## LaEncontre Search API
 
@@ -193,7 +191,7 @@ List LaEncontre apartments for sale in Peru from a city name or a search URL, wi
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | City name or a LaEncontre search URL. |
+| `query` | string | ✅ | City name or a laencontre.com.pe search URL. |
 
 ### Python example
 
@@ -276,17 +274,17 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "id": "64ef-ab3e-1a1ad10-56bb4fe8e7c3-755f",
-      "url": "https://www.laencontre.com.pe/inmueble/64ef-ab3e-1a1ad10-56bb4fe8e7c3-755f",
-      "image": "https://img.resemmedia.com/eyJidWNrZXQiOiJwcmQtbGlmdWxsY29ubmVjdC1iYWNrZW5kLWIyYi1pbWFnZXMiLCJrZXkiOiJwcm9wZXJ0aWVzLzAxYTFhYzhhLTY0NjktNz…",
-      "price": 150000,
-      "title": "Departamento en Av. Simón Bolívar 528, Pueblo Libre, Perú",
+      "id": "be18-b9f5-1a20df9-5ef54c0da017-7088",
+      "url": "https://www.laencontre.com.pe/inmueble/be18-b9f5-1a20df9-5ef54c0da017-7088",
+      "image": "https://img.resemmedia.com/eyJidWNrZXQiOiJwcmQtbGlmdWxsY29ubmVjdC1iYWNrZW5kLWIyYi1pbWFnZXMiLCJrZXkiOiJwcm9wZXJ0aWVzLzAxYTIwZDczLWJkOTItNz…",
+      "price": 170000,
+      "title": "Departamento en Av. Brasil 3840, Magdalena Del Mar, Perú",
       "bedrooms": 2,
       "currency": "USD",
       "bathrooms": 2,
-      "surface_m2": 66.17,
-      "description": "Se vende acogedor y moderno departamento ubicado en el piso 7 de un edificio de 22 pisos con vista interior (tranquilidad...",
-      "price_display": "$ 150,000"
+      "surface_m2": 106.86,
+      "description": "BELLO DPTO SUPER ILUMINADO ULTIMO PISO TERRAZA VISTA PANORAMICA 2 DORMITORIOS 2 BAÑOS COCINA CERRADA MUEBLES ALTOS Y BAJOS...",
+      "price_display": "$ 170,000"
     }
   ],
   "pagination": {
@@ -294,7 +292,7 @@ Example response from the API reference, abridged — real values depend on the 
     "page": 1,
     "per_page": 32,
     "total_pages": 100,
-    "total_results": 6695
+    "total_results": 6696
   }
 }
 ```
@@ -303,7 +301,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Listings on the page: id, title, url, price, price_display, currency, surface_m2, bedrooms, bathrooms, image and a description snippet. |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].image` | string |  |
@@ -315,7 +313,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].surface_m2` | number |  |
 | `results[].description` | string |  |
 | `results[].price_display` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next, the URL of the following page or null. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -349,7 +347,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — LaEncontre plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — LaEncontre plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=laencontre-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -365,7 +363,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/laencontre/property` **200**, `/v2/laencontre/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/laencontre/property` **200**, `/v2/laencontre/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=laencontre-scraper) for plans.
 
 ### What data does the LaEncontre API return?
 
@@ -393,31 +391,31 @@ Use Piloterr from your own language with a typed client:
 
 ## Related scrapers
 
+- [Agriaffaires Scraper API](https://github.com/piloterr/agriaffaires-scraper)
+- [AllKeyShop Scraper API](https://github.com/piloterr/allkeyshop-scraper)
+- [Amber Scraper API](https://github.com/piloterr/amberstudent-scraper)
 - [Aqar Scraper API](https://github.com/piloterr/aqar-scraper)
-- [Automobile.tn Scraper API](https://github.com/piloterr/automobiletn-scraper)
-- [Autoplius Scraper API](https://github.com/piloterr/autoplius-scraper)
-- [AutoScout24 Scraper API](https://github.com/piloterr/autoscout24-scraper)
-- [Autotalli Scraper API](https://github.com/piloterr/autotalli-scraper)
-- [Autotrader Scraper API](https://github.com/piloterr/autotrader-scraper)
+- [Arabam Scraper API](https://github.com/piloterr/arabam-scraper)
+- [Artnet Scraper API](https://github.com/piloterr/artnet-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=laencontre-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=laencontre-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=laencontre-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=laencontre-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>LaEncontre is a trademark of its respective owner. This repository is not affiliated with or endorsed by LaEncontre. Examples are released under the MIT license.</sub>

@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php property.php
 
 $params = http_build_query([
-    'query' => 'https://www.laencontre.com.pe/inmueble/64ef-ab3e-1a1ad10-56bb4fe8e7c3-755f',
+    'query' => 'https://www.laencontre.com.pe/inmueble/8481-8fd9-1a1c0e6-ea414d1f5c35-70dd',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/laencontre/property?' . $params);
